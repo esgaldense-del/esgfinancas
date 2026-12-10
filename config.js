@@ -1,9 +1,9 @@
-// Dados do projeto Firebase "Controle e planejamento PF"
+// Dados do projeto Firebase "esgfinancas" (versão pessoal)
 window.FIREBASE_CONFIG = {
-  apiKey: "AIzaSyC6v2r6ilmgp_23RaUOCWYCJVDylAch1tw",
-  authDomain: "controle-e-planejamento-pf.firebaseapp.com",
-  projectId: "controle-e-planejamento-pf",
-  storageBucket: "controle-e-planejamento-pf.firebasestorage.app",
-  messagingSenderId: "472536944790",
-  appId: "1:472536944790:web:fd39357f3ead246d9372b7"
+  apiKey: "AIzaSyC4EPh4OaBwXEWvCuCj4-sJhTQfK2g5HOk",
+  authDomain: "esgfinancas-64502.firebaseapp.com",
+  projectId: "esgfinancas-64502",
+  storageBucket: "esgfinancas-64502.firebasestorage.app",
+  messagingSenderId: "532842594502",
+  appId: "1:532842594502:web:28e23619200ef4d22cd7c7"
 };

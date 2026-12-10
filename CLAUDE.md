@@ -3,7 +3,7 @@
 App web instalável (PWA), HTML/JS puro, sem build. Publicado pelo GitHub Pages
 (branch `main`, raiz) em https://esgfinancas.elisangelagaldense.com.br (arquivo `CNAME`).
 Login e dados no Firebase, plano Spark: Authentication e-mail/senha + Firestore,
-projeto `controle-e-planejamento-pf` (configuração em `config.js`, não apagar).
+projeto `esgfinancas-64502` (separado do sistema das alunas) (configuração em `config.js`, não apagar).
 
 ## Arquivos
 - `index.html`: layout e CSS (verde #173f32, vinho #700C0C, creme #f6f3ef; Playfair Display + Manrope)
