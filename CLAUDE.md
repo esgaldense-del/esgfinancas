@@ -1,7 +1,7 @@
 # EG - Pessoal (versão pessoal do sistema Finanças - EG Consultoria)
 
 App web instalável (PWA), HTML/JS puro, sem build. Publicado pelo GitHub Pages
-(branch `main`, raiz) em https://esgpessoal.elisangelagaldense.com.br (arquivo `CNAME`).
+(branch `main`, raiz) em https://esgfinancas.elisangelagaldense.com.br (arquivo `CNAME`).
 Login e dados no Firebase, plano Spark: Authentication e-mail/senha + Firestore,
 projeto `controle-e-planejamento-pf` (configuração em `config.js`, não apagar).
 
