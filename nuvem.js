@@ -10,6 +10,7 @@ async function iniciar(){
  const app=initializeApp(cfg),auth=A.getAuth(app),db=F.getFirestore(app);
  window.cloud={sair:()=>A.signOut(auth),nome:async n=>A.updateProfile(auth.currentUser,{displayName:n}),col:uid=>({
   get:async()=>{const s=await F.getDocsFromServer(F.collection(db,"users",uid,"docs"));return{docs:s.docs.map(d=>({id:d.id,data:()=>JSON.parse(d.data().j)}))}},
+  inbox:{get:async()=>{const q=await F.getDocsFromServer(F.collection(db,"users",uid,"inbox"));return q.docs.map(d=>({id:d.id,linhas:String(d.data().linhas||"")}))},del:id=>F.deleteDoc(F.doc(db,"users",uid,"inbox",id))},
   doc:k=>({set:v=>F.setDoc(F.doc(db,"users",uid,"docs",k),{j:JSON.stringify(v)}),delete:()=>F.deleteDoc(F.doc(db,"users",uid,"docs",k))})})};
  const dados=()=>({email:form.email.value.trim(),senha:form.senha.value,nome:form.nome.value.trim()});
  const acao=(fn,novo)=>async()=>{const d=dados();if(!d.email||d.senha.length<6)return msg("Informe o e-mail e uma senha com 6 caracteres ou mais.");msg("Aguarde…");try{const r=await fn(auth,d.email,d.senha);if(novo&&d.nome&&r&&r.user){try{await A.updateProfile(r.user,{displayName:d.nome})}catch(_){}window.setNome&&window.setNome(d.nome)}msg("")}catch(e){falha(e)}};

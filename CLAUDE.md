@@ -25,3 +25,10 @@ projeto `esgfinancas-64502` (separado do sistema das alunas) (configuração em 
 2. **Sempre** subir a versão do cache em `sw.js` (`pessoal-vN` → `pessoal-vN+1`), senão o celular continua com a versão antiga.
 3. Commit e push direto na `main`. O GitHub Pages publica em ~2 min; a usuária recarrega o app duas vezes.
 4. Nunca mudar a estrutura dos dados salvos sem migração: há usuárias com dados reais.
+
+## Caixa de entrada (lançamentos pelo chat)
+- Lançamentos chegam pelo repo PRIVADO `esgaldense-del/esgfinancas-entrada` (veja o CLAUDE.md de lá).
+  Nunca coloque lançamentos neste repositório público.
+- O robô grava em `users/{uid}/inbox/{id}` (campo `linhas`, mesmo formato do "Colar do Claude").
+- O app, a cada `sync()`, chama `caixa()`: usa `claudeParse`/`claudeApply` (ignora repetidos), apaga o doc da caixa e mostra um aviso.
+- `firestore.rules` precisa da regra de `inbox` (leitura e exclusão pela dona; criação só pela chave de serviço).

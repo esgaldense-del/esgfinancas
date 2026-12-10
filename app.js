@@ -59,7 +59,22 @@ async function sync(){
    if(dirty.size)flush()}
  }catch(e){status("Sem conexão: guardado no aparelho")}
  sincronizando=false;
+ if(col&&!document.body.classList.contains("espera"))caixa();
 }
+/* caixa de entrada: lançamentos enviados pelo Claude via GitHub (users/{uid}/inbox) */
+let lendoCaixa=false;
+async function caixa(){
+ if(lendoCaixa||!col?.inbox)return;lendoCaixa=true;const c=col;
+ try{const docs=await c.inbox.get();if(c!==col||!docs.length)return;
+  let n=0,dup=0;const erros=[];
+  for(const d of docs){const r=claudeParse(d.linhas);
+   if(typeof r==="string"){if(!/já estão no app/.test(r))erros.push(r)}else{claudeApply(r,true);n+=r.lista.length;dup+=r.dup}
+   local();await c.inbox.del(d.id).catch(()=>{})}
+  if(c!==col)return;render();
+  aviso((n?`Chegaram ${n} lançamento(s) do Claude.`:"Nada novo do Claude.")+(dup?` ${dup} repetido(s) ignorado(s).`:"")+(erros.length?` Não consegui lançar: ${erros.join(" | ")}`:""))
+ }catch(e){}finally{lendoCaixa=false}
+}
+function aviso(t){let el=document.getElementById("aviso");if(!el){el=document.createElement("div");el.id="aviso";el.setAttribute("role","status");el.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:99;max-width:min(92vw,520px);background:#173f32;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.4";el.onclick=()=>el.remove();document.body.appendChild(el)}el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.remove(),9000)}
 function entrar(user){
  uidAtual=user.uid;D={cfg:defaults()};dirty=new Set();let tinha=false;
  try{const s=JSON.parse(localStorage.getItem(chave()));if(s?.D?.cfg){D=s.D;dirty=new Set(s.pend);tinha=true}}catch(e){}
@@ -395,10 +410,10 @@ function claudeParse(txt){
   lista.push({...o,k,tipo})}
  if(!lista.length)return dup?"Esses lançamentos já estão no app.":"Cole as linhas que o Claude enviou.";
  return{lista,novos,dup}}
-function claudeApply(r){
+function claudeApply(r,ficar){
  r.novos.forEach(nv=>{if(!r.lista.some(x=>x.item===nv.id))return;const c=cfg().cats.find(c=>c.type===nv.tipo&&/outro/i.test(c.name))||cfg().cats.find(c=>c.type===nv.tipo);c.items.push({id:nv.id,name:nv.nome,custo:"V",venc:""})});
  const ks=new Set();r.lista.forEach(({k,tipo,...o})=>{(D[k]||(D[k]={e:[]})).e.push(o);ks.add(k)});
- const [y,m]=r.lista[0].k.slice(2).split("-").map(Number);Y=y;mon=m-1;save(...ks)}
+ if(!ficar){const [y,m]=r.lista[0].k.slice(2).split("-").map(Number);Y=y;mon=m-1}save(...ks)}
 const used=id=>Object.keys(D).some(k=>k[0]==="m"&&D[k]?.e.some(e=>e.item===id));
 function replace(n){const old=Object.keys(D);D=n;save(...old,...Object.keys(n))}
 function valid(d){const c=d?.cfg;if(!c||!c.rule||!Array.isArray(c.cats)||!Array.isArray(c.cards)||!c.env)return false;return Object.keys(d).every(k=>k==="cfg"||/^p-\d{4}$/.test(k)&&Array.isArray(d[k].rec)&&Array.isArray(d[k].pag)||/^m-\d{4}-\d\d$/.test(k)&&Array.isArray(d[k].e))}
